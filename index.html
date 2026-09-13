@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Audio Console Elements — APK.audio</title>
+    <style>
+        :root {
+            --bg: #0e0f10;
+            --panel: #17181a;
+            --line: #2a2c2f;
+            --ink: #e8e8e8;
+            --ink-soft: #8b8f94;
+            --accent: rgb(244, 144, 44);
+            --live: #2fbf5f;
+            --flag: #d3222a;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--ink);
+            font-family: "Segoe UI", system-ui, sans-serif;
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        header {
+            max-width: 1000px;
+            margin: 0 auto 20px;
+            border-bottom: 1px solid var(--line);
+            padding-bottom: 10px;
+        }
+
+        h1 {
+            font-size: 24px;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .subtitle {
+            font-size: 13px;
+            color: var(--ink-soft);
+        }
+
+        main {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 300px;
+            gap: 20px;
+        }
+
+        .console-strip {
+            background: var(--panel);
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .console-controls {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            background: #111317;
+            padding: 12px 16px;
+            border-radius: 6px;
+            border: 1px solid var(--line);
+        }
+
+        button.btn-primary {
+            background: var(--accent);
+            color: #111;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 4px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button.btn-primary.active {
+            background: var(--live);
+            color: #fff;
+        }
+
+        .console-group {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            border-bottom: 1px solid var(--line);
+            padding-bottom: 15px;
+        }
+
+        .console-group-title {
+            font-size: 11px;
+            font-weight: bold;
+            color: var(--ink-soft);
+            letter-spacing: 0.05em;
+            width: 100px;
+        }
+
+        .console-knob-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .console-knob-label {
+            font-size: 10px;
+            color: var(--ink-soft);
+        }
+
+        .console-knob-dial {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: radial-gradient(circle, #333 0%, #1a1a1a 100%);
+            border: 2px solid #444;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.5);
+            position: relative;
+            cursor: ns-resize;
+            transition: transform 0.05s ease-out;
+        }
+
+        .console-knob-indicator {
+            width: 3px;
+            height: 16px;
+            background: var(--accent);
+            position: absolute;
+            top: 4px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 2px;
+        }
+
+        .console-knob-val {
+            font-size: 11px;
+            font-family: monospace;
+            color: var(--accent);
+        }
+
+        .meter-panel {
+            background: var(--panel);
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .meter-title {
+            font-size: 12px;
+            font-weight: bold;
+            color: var(--ink-soft);
+        }
+
+        .console-vumeter-canvas {
+            border: 1px solid var(--line);
+            border-radius: 4px;
+            background: #111317;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>🎛 Audio Console Elements — Web Audio Interactive Preview</h1>
+        <div class="subtitle">Interactive Web Audio console channel strip, EQ, Gain, Pan, and LED Peak/RMS meters</div>
+    </header>
+
+    <main>
+        <div class="console-strip">
+            <div class="console-controls">
+                <button id="play-btn" class="btn-primary">▶ Start Audio Signal</button>
+                <label style="font-size: 12px; color: var(--ink-soft);">
+                    Waveform:
+                    <select id="waveform-select" style="background:#222; color:#fff; border:1px solid #444; padding:4px 8px; border-radius:4px;">
+                        <option value="sine">Sine Tone</option>
+                        <option value="square">Square Wave</option>
+                        <option value="sawtooth">Sawtooth Wave</option>
+                        <option value="triangle">Triangle Wave</option>
+                        <option value="noise">White Noise</option>
+                    </select>
+                </label>
+                <label style="font-size: 12px; color: var(--ink-soft); display:flex; align-items:center; gap:8px;">
+                    Freq:
+                    <input type="range" id="freq-input" min="100" max="2000" value="440">
+                    <span id="freq-val" style="font-family:monospace; color:var(--accent);">440 Hz</span>
+                </label>
+            </div>
+
+            <div id="channel-strip" style="display:flex; flex-direction:column; gap:15px;"></div>
+        </div>
+
+        <div class="meter-panel">
+            <div class="meter-title">LED PEAK / RMS METER</div>
+            <div id="vu-meter-container"></div>
+        </div>
+    </main>
+
+    <script type="module" src="./dist/app.js"></script>
+</body>
+</html>
