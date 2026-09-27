@@ -6,7 +6,7 @@
   "subGroup": "Widgets",
   "kind": "web",
   "class": "execution",
-  "app": "APK:Softapps/PythonAudioConsoleElements/index.html",
+  "app": "APK:Softapps/MANAGEMENT_AND_UTILITIES/PROTOTYPE.PythonAudioConsoleElements/index.html",
   "description": "Interactive Web Audio console channel strip & widget previewer built with TypeScript modules. Features 3-band parametric EQ, pan, master gain, signal generator (Sine, Square, Saw, Noise), and real-time canvas LED Peak & RMS VU meters.",
   "topic": "APK.audio/Gui/Display/ConsoleElements",
   "autostart": false
