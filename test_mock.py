@@ -1,69 +1,29 @@
 # Part of the APK.audio project — http://APK.audio — made by Anthony Kuzub
 # MIT Licence. Free, for everyone, for ever. Full text in LICENSE at the root.
-import sys
-from unittest.mock import MagicMock
+"""The knob builder assembles its UI against the stand-in siblings.
+
+This file used to overwrite `sys.modules['oaGui']` and seven more with bare
+MagicMocks at import time. pytest imports every test file during collection,
+so those entries replaced `mock_init.py`'s shaped stubs for the WHOLE run --
+the meter-bar tests then failed only when run with everything else. It now
+uses the one stand-in, `mock_init.py`, through `conftest.py`.
+"""
 import tkinter as tk
 
-# Mocks
-class DummyMock: pass
+import pytest
 
-class DummyDeferredTaskHandler:
-    def _init_deferred_handler(self):
-        pass
-    def defer(self, ms, func, *args):
-        # Using tk after to prevent instant crash before loop
-        pass
 
-sys.modules['oaConfigurationManager'] = MagicMock()
-sys.modules['oaConfigurationManager.FileReaders.config_reader'] = MagicMock()
-sys.modules['oaGui'] = MagicMock()
-sys.modules['oaGui.Core.factory.base_widget_creator'] = MagicMock()
-sys.modules['oaGui.Core.factory.base_widget_creator'].BaseWidgetCreator = type("BaseWidgetCreator", (object,), {})
-
-sys.modules['oaGui.Hooks.registry.registry_widget_store'] = MagicMock()
-def dummy_register(*args, **kwargs):
-    def decorator(cls):
-        return cls
-    return decorator
-sys.modules['oaGui.Hooks.registry.registry_widget_store'].RegistryWidgetStore.register = dummy_register
-
-sys.modules['oaGui.Methods.formatting.i18n_utils'] = MagicMock()
-sys.modules['oaGui.Methods.formatting.i18n_utils'].get_text = lambda x, default="": x or default
-
-sys.modules['oaGui.Methods.processing.deferred_task_handler'] = MagicMock()
-sys.modules['oaGui.Methods.processing.deferred_task_handler'].DeferredTaskHandler = DummyDeferredTaskHandler
-
-sys.modules['oaGui.Workers.compositing.engine_visual_effects'] = MagicMock()
-sys.modules['oaGui.Workers.compositing.sync_behavior'] = MagicMock()
-sys.modules['oaGui.Workers.compositing.sync_behavior'].SyncBehavior = type("SyncBehavior", (object,), {})
-
-sys.modules['oaStyle.Core.style'] = MagicMock()
-sys.modules['oaStyle.Core.style'].DEFAULT_THEME = "dark"
-sys.modules['oaStyle.Core.style'].THEMES = {"dark": {}}
-
-sys.modules['oaLogging.Methods.matrix_gate'] = MagicMock()
-sys.modules['oaComBroker.Core.event_bus'] = MagicMock()
-
-try:
-    from oaGuiElements.Core.Knobs.knob.Core.knob import BuilderKnobCreator
-    print("Successfully imported BuilderKnobCreator!")
-    root = tk.Tk()
-    element_configuration = {
-        "width": 100,
-        "height": 100,
-        "value_default": 50,
-        "value_min": 0,
-        "value_max": 100,
-        "label": "Test Knob"
-    }
-    
-    # Bypass BaseWidgetCreator and call _assemble_ui directly
-    builder = BuilderKnobCreator()
-    frame, canvas = builder._assemble_ui(root, element_configuration, context=None)
-    frame.pack()
-    print("Successfully assembled Knob UI!")
-    # Test passed
-    root.destroy()
-except Exception as e:
-    import traceback
-    traceback.print_exc()
+def test_knob_assembles_ui():
+    try:
+        root = tk.Tk()
+    except tk.TclError as e:
+        pytest.skip(f"no display: {e}")
+    try:
+        from oaGuiElements.Core.Knobs.knob.Core.knob import BuilderKnobCreator
+        frame, canvas = BuilderKnobCreator()._assemble_ui(root, {
+            "width": 100, "height": 100, "value_default": 50,
+            "value_min": 0, "value_max": 100, "label": "Test Knob",
+        }, context=None)
+        assert frame is not None and canvas is not None
+    finally:
+        root.destroy()

@@ -7,10 +7,6 @@ from tkinter import ttk
 from pathlib import Path
 import subprocess
 import orjson
-import types
-from importlib.abc import MetaPathFinder, Loader
-from importlib.machinery import ModuleSpec
-from unittest.mock import MagicMock
 
 PROJECT_ROOT = Path(__file__).parent.absolute()
 if str(PROJECT_ROOT) not in sys.path:
@@ -36,89 +32,10 @@ def launch_wysiwyg(json_path):
 # ==========================================
 # MOCK ENVIRONMENT FOR RENDERER
 # ==========================================
-WIDGET_REGISTRY = {}
-
-class MockLoader(Loader):
-    def create_module(self, specification):
-        mod = types.ModuleType(specification.name)
-        mod.__path__ = []
-        return mod
-
-    def exec_module(self, mod):
-        fullname = mod.__name__
-        if fullname == "oaGui.Core.factory.base_widget_creator":
-            class DummyBaseWidgetCreator:
-                @classmethod
-                def build(cls, parent_widget, element_configuration, context=None, **kwargs):
-                    instance = cls()
-                    if hasattr(instance, '_assemble_ui'):
-                        return instance._assemble_ui(parent_widget, element_configuration, context, **kwargs)
-                    return None
-            mod.BaseWidgetCreator = DummyBaseWidgetCreator
-        elif fullname == "oaGui.Workers.compositing.sync_behavior":
-            mod.SyncBehavior = type("SyncBehavior", (object,), {})
-        elif fullname == "oaGui.Workers.compositing.engine_visual_effects":
-            class EngineVisualEffectsMock:
-                @staticmethod
-                def apply_transparency(*args, **kwargs): pass
-            mod.EngineVisualEffects = EngineVisualEffectsMock
-        elif fullname == "oaGui.Hooks.registry.registry_widget_store":
-            def dummy_register(*args, **kwargs):
-                def decorator(cls):
-                    for name in args:
-                        WIDGET_REGISTRY[name] = cls
-                    return cls
-                return decorator
-            mod.RegistryWidgetStore = type("RegistryWidgetStore", (object,), {"register": staticmethod(dummy_register)})
-        elif fullname == "oaGui.Methods.processing.deferred_task_handler":
-            class DummyDeferredTaskHandler:
-                def _init_deferred_handler(self): pass
-                def defer(self, ms, func, *args): 
-                    # Execute immediately for showcase, or use after() if we had the widget
-                    func(*args)
-            mod.DeferredTaskHandler = DummyDeferredTaskHandler
-        elif fullname == "oaGui.Methods.formatting.i18n_utils":
-            mod.get_text = lambda x, default="": x or default
-        elif fullname == "oaStyle.Core.style":
-            mod.DEFAULT_THEME = "dark"
-            mod.THEMES = {"dark": {}}
-        elif fullname == "oaConfigurationManager.FileReaders.config_reader":
-            class ConfigMock:
-                @staticmethod
-                def get_instance(): return MagicMock()
-            mod.Config = ConfigMock
-        elif fullname == "oaLogging.Methods.matrix_gate":
-            mod.is_debug_allowed = lambda *args, **kwargs: False
-            mod.matrix_log = lambda *args, **kwargs: None
-
-        def dummy_getattr(name):
-            if name.startswith('__'):
-                raise AttributeError(name)
-            
-            def init(self, *args, **kwargs): pass
-            def call(self, *args, **kwargs): return self
-            
-            cls = type(name, (object,), {
-                "__new__": lambda cls, *a, **k: object.__new__(cls),
-                "__init__": init,
-                "__call__": call,
-                "__getattr__": lambda self, x: self
-            })
-            if name[0].islower():
-                return cls()
-            return cls
-            
-        mod.__getattr__ = dummy_getattr
-
-class MockFinder(MetaPathFinder):
-    def find_spec(self, fullname, path, target=None):
-        prefixes = ["oaGui.", "oaConfigurationManager.", "oaStyle.", "oaLogging.", "oaComBroker.", "oaStateCache.", "loguru.", "oaComProtocols."]
-        exacts = ["oaGui", "oaConfigurationManager", "oaStyle", "oaLogging", "oaComBroker", "oaStateCache", "loguru", "oaComProtocols"]
-        if any(fullname.startswith(p) for p in prefixes) or fullname in exacts:
-            return ModuleSpec(fullname, MockLoader(), is_package=True)
-        return None
-
-sys.meta_path.insert(0, MockFinder())
+# The sibling packages (oaGui, oaStyle, ...) are not in this repository; the ONE
+# stand-in for them is mock_init.py, shared with conftest.py and the tests.
+import mock_init
+from mock_init import WIDGET_REGISTRY
 
 try:
     import oaGuiElements.Entry

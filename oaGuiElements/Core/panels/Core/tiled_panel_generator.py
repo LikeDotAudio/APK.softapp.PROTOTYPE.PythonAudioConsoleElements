@@ -8,6 +8,7 @@
 
 import inspect
 import math
+import time
 import random
 
 from PIL import Image
@@ -58,7 +59,7 @@ class TiledPanelGenerator:
         base_seed = parameters.get("random_seed", random.randint(1, 1000000))
 
         matrix_log("UI", "GUI_ELEMENTS", inspect.currentframe().f_code.co_name, f"🧩🏗️🌀 [STEALING] Processing {cols*rows} tiles ({width}x{height}) via Work-Stealing Pool.", level="INFO")
-        start_time = math.perf_counter()
+        start_time = time.perf_counter()
 
         for r in range(rows):
             for c in range(cols):
@@ -85,7 +86,7 @@ class TiledPanelGenerator:
         for tile_image, x, y in results:
             final_image.paste(tile_image, (x, y))
 
-        end_time = math.perf_counter()
+        end_time = time.perf_counter()
         matrix_log("UI", "GUI_ELEMENTS", inspect.currentframe().f_code.co_name, f"🧩🆗✨ [STEALING] Tiled render complete in {(end_time - start_time)*1000:.2f}ms.", level="SUCCESS")
 
         return final_image
