@@ -13,4 +13,4 @@ Is `PROTOTYPE.PythonAudioConsoleElements` deployed? Written by `.apk.scripts/smo
 
 Re-run: `python3 .apk.scripts/smoke.py PODS/POD.THIN/Softapps/MANAGEMENT_AND_UTILITIES/PROTOTYPE.PythonAudioConsoleElements`
 
-<!-- smoke:sig 112103894ba3 since 2026-10-30 12:51 EDT -->
+<!-- smoke:sig 6721663e9ef8 since 2026-10-30 12:51 EDT -->
