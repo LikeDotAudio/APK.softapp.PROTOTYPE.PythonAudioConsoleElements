@@ -64,3 +64,22 @@ class TestFaderHorizontal(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestHorizontalFaderSettings(unittest.TestCase):
+    """The zoo's pillar shape: `float()` used to receive the `value` dict."""
+
+    def test_reads_the_zoo_pillars(self):
+        import json
+        from pathlib import Path
+        from oaGuiElements.Core.faders.fader_horizontal.Core.fader_horizontal import read_fader_settings
+
+        zoo = Path(__file__).resolve().parents[4] / "9_Zoo/0_Faders/6_horizontal/0_classic/horizontal.json"
+        fields = json.loads(zoo.read_text())["Zoo_Faders_horizontal_classic"]["blocks"]["elements1"]["fields"]
+        self.assertEqual(read_fader_settings(fields["pan_classic"]), (-100.0, 100.0, 0.0, 400.0, 80.0))
+
+    def test_flat_keys_and_bare_value_still_read(self):
+        from oaGuiElements.Core.faders.fader_horizontal.Core.fader_horizontal import read_fader_settings
+
+        self.assertEqual(read_fader_settings({"value_min": 0, "value_max": 10, "value": 3}), (0.0, 10.0, 3.0, 200.0, 100.0))
+        self.assertEqual(read_fader_settings({}), (0.0, 100.0, 50.0, 200.0, 100.0))

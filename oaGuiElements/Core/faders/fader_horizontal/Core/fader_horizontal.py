@@ -24,6 +24,36 @@ from oaGuiElements.Core.faders.fader_horizontal.Core.horizontal_fader_renderer_m
 from .horizontal_fader_interaction_mixin import HorizontalFaderInteractionMixin
 
 
+def _pillar(config, key):
+    """A pillar is a dict or absent; anything else reads as an empty one."""
+    value = config.get(key)
+    return value if isinstance(value, dict) else {}
+
+
+def read_fader_settings(config):
+    """Range, default and size from the zoo's pillar shape or the flat one.
+
+    The zoo writes `domain: {min, max}`, `value: {default_value}` and
+    `layout: {W, H}`; older configs put `min`/`max`/`value`/`width`/`height` at
+    the top. Reading only the flat keys handed `float()` the whole `value` dict.
+    The value pillar may also arrive as `value_default` (the JsonSchemaNormalizer
+    LEXICON renames it) or as a bare number.
+    """
+    domain, layout = _pillar(config, "domain"), _pillar(config, "layout")
+    min_val = float(domain.get("min", config.get("min", config.get("value_min", 0.0))))
+    max_val = float(domain.get("max", config.get("max", config.get("value_max", 100.0))))
+    pillar = config.get("value", config.get("value_default"))
+    if isinstance(pillar, dict):
+        default = float(pillar.get("default_value", pillar.get("default", (min_val + max_val) / 2.0)))
+    elif isinstance(pillar, (int, float, str)) and not isinstance(pillar, bool):
+        default = float(pillar)
+    else:
+        default = (min_val + max_val) / 2.0
+    width = float(config.get("width", layout.get("width", layout.get("W", 200))))
+    height = float(config.get("height", layout.get("height", layout.get("H", 100))))
+    return min_val, max_val, default, width, height
+
+
 class CustomHorizontalFaderFrame(
     tk.Frame,
     HorizontalFaderRendererMixin,
@@ -35,13 +65,10 @@ class CustomHorizontalFaderFrame(
         self.variable, self.path, self.element_configuration, self.state_mirror_engine = variable, path, config, state_mirror_engine
 
         # 1. Config
-        self.min_val = float(config.get("min", config.get("value_min", 0.0)))
-        self.max_val = float(config.get("max", config.get("value_max", 100.0)))
+        self.min_val, self.max_val, _, self.width, self.height = read_fader_settings(config)
         self.log_exponent = float(config.get("log_exponent", 1.0))
         self.reff_point = float(config.get("reff_point", (self.min_val + self.max_val) / 2.0))
 
-        self.width = float(config.get("width", config.get("layout", {}).get("width", 200)))
-        self.height = float(config.get("height", config.get("layout", {}).get("height", 100)))
         self.track_hover_color = "#444444"
 
         # 2. State
@@ -86,7 +113,7 @@ class BuilderFaderHorizontalCreator(BaseWidgetCreator, SyncBehavior):
         ctx = context if context else type('obj', (object,), kwargs)()
         b_inst = getattr(ctx, 'builder_instance', None) or getattr(ctx, 'app_instance', None) or kwargs.get('builder_instance')
 
-        val_var = tk.DoubleVar(master=parent_widget, value=float(element_configuration.get("value_default", element_configuration.get("value", 50.0))))
+        val_var = tk.DoubleVar(master=parent_widget, value=read_fader_settings(element_configuration)[2])
         frame = CustomHorizontalFaderFrame(parent_widget, val_var, element_configuration, element_configuration.get("path"), getattr(ctx, 'state_mirror_engine', None) or kwargs.get('state_mirror_engine'))
 
         if hasattr(b_inst, '_apply_transparency'):
