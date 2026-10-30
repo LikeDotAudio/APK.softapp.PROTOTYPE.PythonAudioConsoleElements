@@ -44,3 +44,7 @@ The principles the code follows, and where it shows them:
   - The Python tree is a read-only snapshot whose dependencies are fabricated: half its tests fail against those fabrications, so the suite measures the mocks more than the widgets.
   - `Elements.py` carries its own second copy of the mock finder (and `test_reg.py` a third) instead of importing `mock_init.py`.
   - The manifest calls the page a "Python" console-elements app; the page is TypeScript and Web Audio and shares no code with the Python tree beside it.
+
+<!-- wiki:smoke -->
+**Smoke test** — ✅ PASS 2/2 since 2026-10-30 12:51 EDT — [results](Documentation/%F0%9F%A7%A9Manual%20and%20Artifacts/SMOKE.md)
+<!-- /wiki:smoke -->
