@@ -169,6 +169,41 @@ def _coerce_pixel_size(value, default):
 # The modules whose SHAPE the tree depends on -- a base class to inherit, a
 # decorator that registers, a bus that delivers, a config that answers defaults.
 # Everything not named here only has to exist (see `_any_attribute`).
+def _get_text(value, default=""):
+    """`oaGui`'s i18n lookup: a label answers ONE string, never a dict.
+
+    The zoo writes labels as a pillar, `{"active": {"text": {"En": ..., "Fr":
+    ...}}}`; once the normaliser has flattened it, `label_active` is the bare
+    `{"En": ...}`. Answering the dict itself made `composite_horizontal_dial_value`
+    call `.upper()` on it (45 Tk callback exceptions in a headless showcase run).
+    Walk `active` -> `text`, then English (any case), else the first non-empty
+    language, else the default.
+    """
+    for _ in range(4):
+        if not isinstance(value, dict):
+            break
+        lowered = {str(k).lower(): v for k, v in value.items()}
+        for key in ("active", "text", "en"):
+            if lowered.get(key) not in (None, ""):
+                value = lowered[key]
+                break
+        else:
+            value = next((v for v in value.values() if v not in (None, "")), None)
+    if isinstance(value, dict) or value in (None, ""):
+        return default
+    return value
+
+
+def _value_to_pixel(value, min_val, max_val, span, reverse=False):
+    """Linear value -> pixel offset inside `span`, clamped; `reverse` puts max at 0."""
+    try:
+        lo, hi, value, span = float(min_val), float(max_val), float(value), float(span)
+    except (TypeError, ValueError):
+        return 0.0
+    ratio = 0.0 if hi == lo else min(1.0, max(0.0, (value - lo) / (hi - lo)))
+    return span * (1.0 - ratio) if reverse else span * ratio
+
+
 def _registry_store():
     def register(*names, **kwargs):
         def decorator(cls):
@@ -189,7 +224,9 @@ SHAPES = {
     "oaGui.Workers.compositing.sync_behavior": lambda: {"SyncBehavior": _stub_class("SyncBehavior")},
     "oaGui.Hooks.registry.registry_widget_store": lambda: {"RegistryWidgetStore": _registry_store()},
     "oaGui.Methods.processing.deferred_task_handler": lambda: {"DeferredTaskHandler": _DeferredTaskHandler},
-    "oaGui.Methods.formatting.i18n_utils": lambda: {"get_text": lambda x, default="": x or default},
+    "oaGui.Methods.formatting.i18n_utils": lambda: {"get_text": _get_text},
+    "oaGui.Interface.math.coordinate_transformer": lambda: {"CoordinateTransformer": _stub_class(
+        "CoordinateTransformer", value_to_pixel=staticmethod(_value_to_pixel))},
     "oaGui.FileReaders.standardizers.schema_utils": lambda: {"coerce_pixel_size": _coerce_pixel_size},
     "oaStyle.Core.style": lambda: {"DEFAULT_THEME": "dark", "THEMES": {"dark": {"bg": "#1a1a1a", "fg": "#c9d1d9"}}},
     "oaConfigurationManager.FileReaders.config_reader": lambda: {"Config": _Config},
