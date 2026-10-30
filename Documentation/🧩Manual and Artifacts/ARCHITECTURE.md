@@ -32,7 +32,7 @@ src/components/VUMeter.ts — canvas LED meter, peak and RMS from the analyser
 | `9_Zoo/` | JSON presentations of every widget family |
 | `Elements.py` | The showcase window |
 | `mock_init.py` | The stand-in for the eight sibling packages |
-| `conftest.py` | Puts the tree on `sys.path`, imports `mock_init`, marks the four known failures |
+| `conftest.py` | Puts the tree on `sys.path`, imports `mock_init`, marks the three known failures |
 | `test_reg.py`, `test_mock.py` | Builders register on import; the knob assembles its UI |
 
 ### How the stand-in works (`mock_init.py`)

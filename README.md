@@ -27,7 +27,7 @@ A standalone Git repository mounted at `PODS/POD.THIN/Softapps/MANAGEMENT_AND_UT
 - `9_Zoo/` — JSON presentations of every widget family (`Petting_Zoo.json` and numbered folders: faders, buttons, text, composite, images, indicators).
 - `Elements.py` — a Tk window that walks `9_Zoo/` into nested notebooks and renders each JSON, with a button to open it in the WYSIWYG editor. Needs `orjson` and a display.
 - `mock_init.py` + `conftest.py` — this tree imports eight sibling packages that are not here (`oaGui`, `oaConfigurationManager`, `oaStyle`, `oaLogging`, `oaComBroker`, `oaComProtocols`, `oaStateCache`, `loguru`). `mock_init.py` is the ONE stand-in: an import hook that builds a module for any name under them, with the shapes the tree depends on (a `BaseWidgetCreator.build`, a delivering event bus, a `Config` that answers defaults, a `CanvasButton` canvas, …). `conftest.py` installs it before pytest collects; `Elements.py` and `test_reg.py` import it too.
-- **Tests**: `python3 -m pytest` from this directory — **97 passed, 3 skipped, 4 xfailed** (2026-10-30). The four are strict expected failures named in `conftest.py` (`KNOWN_FAILURES`): one is an owner decision (`StateManager.get_state()` returns its live dict on purpose), three need `oaGui`'s real widget registration.
+- **Tests**: `python3 -m pytest` from this directory — **100 passed, 3 skipped, 3 xfailed** (2026-10-30). The three are strict expected failures named in `conftest.py` (`KNOWN_FAILURES`); all need `oaGui`'s real widget registration.
 
 * **Remote Repository**: `https://github.com/LikeDotAudio/APK.softapp.PROTOTYPE.PythonAudioConsoleElements.git`
 

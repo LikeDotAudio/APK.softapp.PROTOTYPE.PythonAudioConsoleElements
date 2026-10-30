@@ -39,16 +39,12 @@ if str(ROOT) not in sys.path:
 import mock_init  # noqa: F401  -- imported for the meta_path hook it installs
 
 
-# KNOWN, NAMED, AND STRICT. These four fail for a reason this snapshot cannot
+# KNOWN, NAMED, AND STRICT. These three fail for a reason this snapshot cannot
 # settle, so they are expected failures rather than red noise -- and strict, so
 # the day one starts passing the run goes red and the entry has to come out.
 import pytest  # noqa: E402
 
 KNOWN_FAILURES = {
-    "test_get_state_returns_deep_copy":
-        "StateManager.get_state() returns its live dict on purpose (state.py: "
-        "'read-only reference to prevent O(N) deepcopy'); the test wants a copy. "
-        "Owner decision: change the code or the test.",
     "test_toggle_registration":
         "register_widget is called by oaGui's real BaseWidgetCreator/SyncBehavior, "
         "which is not in this repository; mock_init.py does not invent it.",

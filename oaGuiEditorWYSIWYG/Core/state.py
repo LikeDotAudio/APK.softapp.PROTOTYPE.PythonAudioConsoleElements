@@ -150,12 +150,17 @@ class StateManager:
         self._file_path = None
 
     def get_state(self):
-        """Returns the current master JSON data."""
+        """Returns a copy of the current master JSON data.
+
+        A copy on both backends: the Rust path already hands back a freshly
+        parsed document, so the Python fallback returning its live dict made
+        the same call mean two things -- and let any STATE_UPDATED subscriber
+        edit the master state without an update_state() or an event.
+        """
         if self._rust_state:
             state_str = self._rust_state.get_state()
             return orjson.loads(state_str)
-        # Treated as read-only reference to prevent O(N) deepcopy overhead
-        return self._json_data
+        return copy.deepcopy(self._json_data)
 
     def get_original_state(self):
         """Returns the original JSON data loaded during initialization."""

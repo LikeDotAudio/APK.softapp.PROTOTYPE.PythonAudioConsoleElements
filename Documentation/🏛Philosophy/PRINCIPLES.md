@@ -13,13 +13,11 @@ snapshot of the Python/Tkinter widget library. Ecosystem rules are the root's �
 | **One fake, shared.** The sibling packages are stood in for by one import hook, used by pytest, the showcase and the smoke test alike. | `mock_init.py` (`MockFinder` :238, `SHAPES` :182); `conftest.py`; `Elements.py`; `test_reg.py` |
 | **A test file never rewrites `sys.modules` at import** — pytest imports every test file while collecting, so it would swap the stubs for the whole run. | `test_mock.py` header |
 | **A stand-in models a shape, never a result it cannot know.** `build` returns the frame, the bus delivers, `Config.get` answers the default; widget *registration* is left to the real `oaGui` and its tests are named, not faked green. | `_BaseWidgetCreator` (`mock_init.py:45`), `_EventBus` (:115), `_Config` (:136); `KNOWN_FAILURES` (`conftest.py:47`) |
-| **An expected failure is strict.** The day one of the four passes, the run goes red and the entry must come out. | `pytest_collection_modifyitems()` (`conftest.py:64`) |
+| **An expected failure is strict.** The day one of the three passes, the run goes red and the entry must come out. | `pytest_collection_modifyitems()` (`conftest.py:64`) |
 
 ## Where it does not hold
 
-- **The Python tree is tested against stand-ins.** 97 tests pass against `mock_init.py`'s shapes; none runs against the real
+- **The Python tree is tested against stand-ins.** 100 tests pass against `mock_init.py`'s shapes; none runs against the real
   `oaGui`, `oaStyle`, `oaComBroker`.
-- **`StateManager.get_state()` hands out its live dict** (`oaGuiEditorWYSIWYG/Core/state.py`) while its test expects a copy —
-  an open owner decision, held as a strict xfail.
 - **The manifest name says "Python"**; the page it opens is TypeScript and shares no code with the Python tree.
-- **The showcase still fails five fader renders** (`_CustomHorizontalFader`: a `dict` passed to `float()`) — a widget bug, not a mock gap.
+- **The showcase still raises in Tk callbacks**: `composite_horizontal_dial_value`'s `draw_f_label` calls `.upper()` on a multilingual label dict (45 times), and `fader_bar_graph` compares a float with a `MagicMock` (14) — every widget renders, these fire afterwards.
