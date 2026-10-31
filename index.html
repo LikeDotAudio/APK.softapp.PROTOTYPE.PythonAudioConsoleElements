@@ -4,6 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Audio Console Elements — APK.audio</title>
+    <!-- The accent is the token (contracts/tokens/brand.json), served by the shell. -->
+    <link rel="stylesheet" href="/APK:OS/vendor/apk-contracts/apk-tokens.css">
     <style>
         :root {
             --bg: #0e0f10;
@@ -11,7 +13,7 @@
             --line: #2a2c2f;
             --ink: #e8e8e8;
             --ink-soft: #8b8f94;
-            --accent: rgb(244, 144, 44);
+            --accent: var(--apk-accent);
             --live: #2fbf5f;
             --flag: #d3222a;
         }
