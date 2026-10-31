@@ -60,7 +60,7 @@ export class VUMeterComponent {
             const y = height - 5 - (i + 1) * segHeight;
 
             let color = '#2fbf5f'; // Green
-            if (pct > 0.7) color = '#f4902c'; // Amber
+            if (pct > 0.7) color = '#d29922'; // Amber: contracts/tokens/state.json "kinda" tone, not the brand accent (WS-07)
             if (pct > 0.88) color = '#d3222a'; // Red
 
             const isLitRms = rms >= pct;
