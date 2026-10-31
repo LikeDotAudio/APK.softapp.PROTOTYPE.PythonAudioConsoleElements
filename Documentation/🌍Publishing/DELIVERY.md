@@ -22,7 +22,7 @@
 - **Where it lands**: `http://127.0.0.1:8080/APK:Softapps/MANAGEMENT_AND_UTILITIES/PROTOTYPE.PythonAudioConsoleElements/index.html`
   (200 on 2026-10-30).
 - **Only the strip ships to the site**: `display.json` declares `"publish": ["index.html", "dist"]`, so the FTPS
-  deploy (`WEB.Frontend-Assets/.apk.scripts/deploy_excludes.py` `declared_publish`) carries nothing else. The
+  deploy (`.apk.scripts/deploy_excludes.py (root)` `declared_publish`) carries nothing else. The
   root `.dockerignore` drops `PODS/POD.THIN/Softapps/**/*.py` from the image (PLAN-3422.01); the archive's JSON
   zoo still rides in the image's Softapps copy, unaddressed.
 
@@ -50,4 +50,4 @@ Console Elements is a softapp tile in the OS launcher (`Utilities` › `Widgets`
 - **`sys.path` hacks** — removed from `Elements.py`, `oaGuiElements/Entry.py`, `oaGuiElements/Core/graphing/Entry.py` (which walked up for a non-existent `GEMINI.md` and so prepended `/`), the same walk in `oaGuiEditorWYSIWYG/Entry.py`, and three test files; `conftest.py` is the one place pytest sets the path. `run_builder.py`/`runner_env.py` keep theirs: they bootstrap a separate child process. Verified: pytest green.
 - **Docs, manifest and leftovers agree** — README, ARCHITECTURE, PRINCIPLES, this page and the `conftest.py` header carry one count (eight packages) and the measured results; `display.json` drops the unused `topic` and describes the strip only; the two `.old` zoo files deleted.
 - **WS-07 Meter amber is not the brand accent** (from the SDK/contracts audit) — `src/components/VUMeter.ts` drew its amber segments in `#f4902c`, the brand accent; it now uses `#d29922`, the `kinda` tone of `contracts/tokens/state.json`, with a comment saying so (a canvas fill cannot read the CSS token). `dist/` rebuilt. Verified: `npm test` (4 pass), `grep -rniF '#f4902c' src dist index.html` empty.
-- **WS-02 `publish` in display.json** (from the SDK/contracts audit) — Kept by design: the key is read by `WEB.Frontend-Assets/.apk.scripts/deploy_excludes.py` `declared_publish()`, which narrows the apk.audio FTPS walk to the listed entries; it is what keeps `archive/` off the site.
+- **WS-02 `publish` in display.json** (from the SDK/contracts audit) — Kept by design: the key is read by `.apk.scripts/deploy_excludes.py (root)` `declared_publish()`, which narrows the apk.audio FTPS walk to the listed entries; it is what keeps `archive/` off the site.
