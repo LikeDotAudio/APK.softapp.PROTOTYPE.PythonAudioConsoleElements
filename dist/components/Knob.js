@@ -1,7 +1,4 @@
-"use strict";
-Object.defineProperty(exports, "__esModule", { value: true });
-exports.KnobComponent = void 0;
-class KnobComponent {
+export class KnobComponent {
     container;
     minVal;
     maxVal;
@@ -92,4 +89,3 @@ class KnobComponent {
         this.valueDisplay.textContent = `${valFormatted}${this.unit}`;
     }
 }
-exports.KnobComponent = KnobComponent;

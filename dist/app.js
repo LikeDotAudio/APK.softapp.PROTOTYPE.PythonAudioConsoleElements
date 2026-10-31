@@ -1,9 +1,7 @@
-"use strict";
-Object.defineProperty(exports, "__esModule", { value: true });
-const audioEngine_js_1 = require("./audioEngine.js");
-const Knob_js_1 = require("./components/Knob.js");
-const VUMeter_js_1 = require("./components/VUMeter.js");
-const audio = new audioEngine_js_1.AudioEngine();
+import { AudioEngine } from './audioEngine.js';
+import { KnobComponent } from './components/Knob.js';
+import { VUMeterComponent } from './components/VUMeter.js';
+const audio = new AudioEngine();
 document.addEventListener('DOMContentLoaded', () => {
     const channelContainer = document.getElementById('channel-strip');
     const vuContainer = document.getElementById('vu-meter-container');
@@ -19,20 +17,20 @@ document.addEventListener('DOMContentLoaded', () => {
     eqTitle.className = 'console-group-title';
     eqTitle.textContent = '3-BAND EQ';
     eqGroup.appendChild(eqTitle);
-    new Knob_js_1.KnobComponent(eqGroup, 'HIGH (8kHz)', -15, 15, 0, ' dB', val => audio.setEqHigh(val));
-    new Knob_js_1.KnobComponent(eqGroup, 'MID (1kHz)', -15, 15, 0, ' dB', val => audio.setEqMid(val));
-    new Knob_js_1.KnobComponent(eqGroup, 'LOW (120Hz)', -15, 15, 0, ' dB', val => audio.setEqLow(val));
+    new KnobComponent(eqGroup, 'HIGH (8kHz)', -15, 15, 0, ' dB', val => audio.setEqHigh(val));
+    new KnobComponent(eqGroup, 'MID (1kHz)', -15, 15, 0, ' dB', val => audio.setEqMid(val));
+    new KnobComponent(eqGroup, 'LOW (120Hz)', -15, 15, 0, ' dB', val => audio.setEqLow(val));
     const panGroup = document.createElement('div');
     panGroup.className = 'console-group';
-    new Knob_js_1.KnobComponent(panGroup, 'PAN', -1, 1, 0, '', val => audio.setPan(val));
+    new KnobComponent(panGroup, 'PAN', -1, 1, 0, '', val => audio.setPan(val));
     const masterGroup = document.createElement('div');
     masterGroup.className = 'console-group';
-    new Knob_js_1.KnobComponent(masterGroup, 'GAIN', -40, 10, 0, ' dB', val => audio.setGain(val));
+    new KnobComponent(masterGroup, 'GAIN', -40, 10, 0, ' dB', val => audio.setGain(val));
     channelContainer.appendChild(eqGroup);
     channelContainer.appendChild(panGroup);
     channelContainer.appendChild(masterGroup);
     // VU Meter
-    new VUMeter_js_1.VUMeterComponent(vuContainer, () => audio.getAudioLevels());
+    new VUMeterComponent(vuContainer, () => audio.getAudioLevels());
     // Controls
     if (playBtn) {
         playBtn.onclick = () => {

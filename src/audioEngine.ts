@@ -152,6 +152,9 @@ export class AudioEngine {
         const wasPlaying = this.state.isPlaying;
         this.state.waveform = waveform;
         if (wasPlaying) {
+            // startAudio() returns early while isPlaying, so stop first or the
+            // old source keeps sounding (test/audioEngine.test.mjs).
+            this.stopAudio();
             this.startAudio();
         }
     }

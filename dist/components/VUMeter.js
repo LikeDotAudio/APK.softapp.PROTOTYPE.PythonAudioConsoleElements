@@ -1,7 +1,4 @@
-"use strict";
-Object.defineProperty(exports, "__esModule", { value: true });
-exports.VUMeterComponent = void 0;
-class VUMeterComponent {
+export class VUMeterComponent {
     container;
     canvas;
     ctx;
@@ -63,4 +60,3 @@ class VUMeterComponent {
         this.ctx.globalAlpha = 1.0;
     }
 }
-exports.VUMeterComponent = VUMeterComponent;

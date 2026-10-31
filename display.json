@@ -7,7 +7,10 @@
   "kind": "web",
   "class": "execution",
   "app": "APK:Softapps/MANAGEMENT_AND_UTILITIES/PROTOTYPE.PythonAudioConsoleElements/index.html",
-  "description": "Interactive Web Audio console channel strip & widget previewer built with TypeScript modules. Features 3-band parametric EQ, pan, master gain, signal generator (Sine, Square, Saw, Noise), and real-time canvas LED Peak & RMS VU meters.",
-  "topic": "APK.audio/Gui/Display/ConsoleElements",
-  "autostart": false
+  "description": "Interactive Web Audio console channel strip built with TypeScript modules: 3-band EQ, pan, master gain, a signal generator (sine, square, saw, triangle, noise) and a canvas LED peak & RMS meter.",
+  "autostart": false,
+  "publish": [
+    "index.html",
+    "dist"
+  ]
 }
