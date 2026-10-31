@@ -12,6 +12,12 @@ A read-only snapshot of `oaGuiElements` (widget library), `oaGuiEditorWYSIWYG` (
 `PODS/` — `oaGui`, `oaConfigurationManager`, `oaStyle`, `oaLogging`, `oaComBroker`, `oaComProtocols`,
 `oaStateCache`, `loguru` — and runs only against the stand-in `mock_init.py`.
 
+**One reader outside this repo:** NODE.BareMetal's `/api/frames/grabbag` (`build_grabbag`) lists the 43
+`sample.json` widget presentations under `python-snapshot/oaGuiElements/`. They are data, not code, so the
+archive move does not retire them; the grab-bag keeps reading them here. The Web Audio strip's two TypeScript
+components (`src/components/Knob.ts`, `VUMeter.ts`) have no `sample.json` presentation and are not grab-bag
+frames. Moving or renaming `python-snapshot/oaGuiElements/` needs that reader repointed in the same change.
+
 It was moved here, not deleted, so it can come back: `git mv archive/python-snapshot/* .` reverses it, and
 restoring the eight packages as a versioned dependency is the way to make it real again.
 
