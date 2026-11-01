@@ -51,3 +51,6 @@ Console Elements is a softapp tile in the OS launcher (`Utilities` › `Widgets`
 - **Docs, manifest and leftovers agree** — README, ARCHITECTURE, PRINCIPLES, this page and the `conftest.py` header carry one count (eight packages) and the measured results; `display.json` drops the unused `topic` and describes the strip only; the two `.old` zoo files deleted.
 - **WS-07 Meter amber is not the brand accent** (from the SDK/contracts audit) — `src/components/VUMeter.ts` drew its amber segments in `#f4902c`, the brand accent; it now uses `#d29922`, the `kinda` tone of `contracts/tokens/state.json`, with a comment saying so (a canvas fill cannot read the CSS token). `dist/` rebuilt. Verified: `npm test` (4 pass), `grep -rniF '#f4902c' src dist index.html` empty.
 - **WS-02 `publish` in display.json** (from the SDK/contracts audit) — Kept by design: the key is read by `.apk.scripts/deploy_excludes.py (root)` `declared_publish()`, which narrows the apk.audio FTPS walk to the listed entries; it is what keeps `archive/` off the site.
+
+## Releases
+- **Released `2.0.0`, tag `v2.0.0`** (2026-11-01, ROAD-3452, the owner's V2) — no SDK pin; every manifest says 2.0.0; GitHub release `v2.0.0`.
