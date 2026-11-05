@@ -1,7 +1,30 @@
 import { AudioEngine } from './audioEngine.js';
 import { KnobComponent } from './components/Knob.js';
 import { VUMeterComponent } from './components/VUMeter.js';
+const sdk = window.APKSoftapp;
 const audio = new AudioEngine();
+function describeApp() {
+    sdk?.describe({
+        name: 'Console Elements',
+        does: 'A Web Audio channel strip: a test signal through a 3-band EQ, pan and gain into a peak / RMS meter.',
+        inputs: [
+            { name: 'signal generator', from: 'this page (sine, square, saw, triangle or white noise, 100 – 2000 Hz)', kind: 'audio' }
+        ],
+        outputs: [
+            { name: 'the processed signal', to: 'this computer\'s speakers (the browser\'s audio output)', kind: 'audio' },
+            { name: 'peak / RMS levels', to: 'the LED meter' }
+        ],
+        controls: [
+            { name: 'Start / Stop Audio Signal', how: 'starts or stops the generator (the browser needs this click before it plays sound)' },
+            { name: 'Waveform', how: 'picks the generator\'s shape' },
+            { name: 'Freq', how: 'sets the tone\'s frequency' },
+            { name: 'HIGH / MID / LOW knobs', how: '±15 dB at 8 kHz, 1 kHz and 120 Hz' },
+            { name: 'PAN', how: 'left to right' },
+            { name: 'GAIN', how: '-40 to +10 dB master gain' }
+        ],
+        problems: ['unsupported_browser', 'permission_denied']
+    });
+}
 document.addEventListener('DOMContentLoaded', () => {
     const channelContainer = document.getElementById('channel-strip');
     const vuContainer = document.getElementById('vu-meter-container');
@@ -10,6 +33,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const freqInput = document.getElementById('freq-input');
     if (!channelContainer || !vuContainer)
         return;
+    describeApp();
     // Build Channel Strip Elements
     const eqGroup = document.createElement('div');
     eqGroup.className = 'console-group';
@@ -41,7 +65,21 @@ document.addEventListener('DOMContentLoaded', () => {
                 playBtn.classList.remove('active');
             }
             else {
-                audio.startAudio();
+                try {
+                    audio.startAudio();
+                }
+                catch (err) {
+                    const noWebAudio = !(window.AudioContext || window.webkitAudioContext);
+                    sdk?.showProblem(noWebAudio ? 'unsupported_browser' : err, {
+                        subject: 'the test signal',
+                        detail: noWebAudio ? 'this browser has no Web Audio (AudioContext)' : undefined,
+                        fix: ['Open the page in a current Chrome, Edge, Firefox or Safari, then press Start again.'],
+                        onRetry: () => playBtn.click()
+                    });
+                    if (!sdk)
+                        throw err;
+                    return;
+                }
                 playBtn.textContent = '■ Stop Audio Signal';
                 playBtn.classList.add('active');
             }

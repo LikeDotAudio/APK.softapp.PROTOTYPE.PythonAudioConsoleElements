@@ -11,6 +11,7 @@
   "autostart": false,
   "publish": [
     "index.html",
-    "dist"
+    "dist",
+    "vendor"
   ]
 }
