@@ -52,5 +52,14 @@ Console Elements is a softapp tile in the OS launcher (`Utilities` › `Widgets`
 - **WS-07 Meter amber is not the brand accent** (from the SDK/contracts audit) — `src/components/VUMeter.ts` drew its amber segments in `#f4902c`, the brand accent; it now uses `#d29922`, the `kinda` tone of `contracts/tokens/state.json`, with a comment saying so (a canvas fill cannot read the CSS token). `dist/` rebuilt. Verified: `npm test` (4 pass), `grep -rniF '#f4902c' src dist index.html` empty.
 - **WS-02 `publish` in display.json** (from the SDK/contracts audit) — Kept by design: the key is read by `.apk.scripts/deploy_excludes.py (root)` `declared_publish()`, which narrows the apk.audio FTPS walk to the listed entries; it is what keeps `archive/` off the site.
 
+## Delivered 2026-11-11 – 2026-11-12
+
+From this repository's own commits (the commit message is the record):
+
+- vendor: apk-contracts web bundle refreshed from contracts/generated/web (report.ts: LogLine + ProblemRecord, System/Problems family) (`5309582`)
+- vendor/apk-softapp: re-vendored — every problem card is reported through the SDK (ROAD-3695 step 2) (`134ba90`)
+- vendor: apk-contracts web bundle refreshed from contracts/generated/web (five report codes, ROAD-3695; unit-gate, ROAD-3684) (`5bc9a8f`)
+- re-vendor apk-contracts web bundle: contracts 2.4.0 retires APK.audio/Tests/{suite} (ROAD-3729) (`c8ccb89`)
+
 ## Releases
 - **Released `2.0.0`, tag `v2.0.0`** (2026-11-01, ROAD-3452, the owner's V2) — no SDK pin; every manifest says 2.0.0; GitHub release `v2.0.0`.
