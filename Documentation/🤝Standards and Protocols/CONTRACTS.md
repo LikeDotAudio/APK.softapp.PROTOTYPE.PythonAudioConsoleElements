@@ -33,3 +33,6 @@ Web Audio API; ES modules (`"type": "module"`, `tsc` to `dist/`, target ES2022).
 
 - NODE.BareMetal `/api/frames/grabbag` reads the `sample.json` files under `archive/python-snapshot/oaGuiElements/`.
 - The archived editor publishes `{"layout","config"}` on `APK.audio/System/Control/UI/Rebuild`; no code subscribes (`archive/README.md`).
+- The archived status light subscribes to `APK.audio/Gui/Global/Header/StatusLight`, and also to the widget's own `path` (`archive/python-snapshot/oaGuiElements/Core/special/status_light/Core/status_light.py:65-76`).
+- Archived widgets that have a topic subscribe to it through `subscriber_router.subscribe_to_topic` (for example `archive/python-snapshot/oaGuiElements/Core/Knobs/knob/Core/knob.py:133`). The topic comes from the widget layout.
+- Archive commands: `python3 -m pytest`, `python3 Elements.py`, `python3 -m oaGuiElements.Entry` (`archive/README.md`). Test variable: `APKAUDIO_LOG_PATH`.
