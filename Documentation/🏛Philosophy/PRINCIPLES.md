@@ -18,6 +18,7 @@ widget library is archived beside it under `archive/python-snapshot/`, outside t
 
 ## Where it does not hold
 
+- **Settings made before the first Start are lost.** `init()` (`src/audioEngine.ts:27`) makes new nodes; only gain and frequency are applied, not pan or EQ.
 - **The archived Python tree is tested against stand-ins.** 106 tests pass against `mock_init.py`'s shapes; none runs against the real
   `oaGui`, `oaStyle`, `oaComBroker`.
 - **The repository name says "Python"**; the page it opens is TypeScript. Renaming a repository is an owner call.

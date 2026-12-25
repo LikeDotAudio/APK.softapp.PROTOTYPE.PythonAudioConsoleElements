@@ -8,7 +8,7 @@
 * **Family**: Soft App prototype (`kind: web`, `class: execution`)
 * **Category**: `MANAGEMENT_AND_UTILITIES` — launcher group `Utilities` › `Widgets` (id `ConsoleElements`)
 * **Pipeline Stage**: none — an experiment, not part of a data pipeline; no network, no bus
-* **Web Portal Entry**: `display.json` → `APK:Softapps/MANAGEMENT_AND_UTILITIES/PROTOTYPE.PythonAudioConsoleElements/index.html`; `"publish": ["index.html", "dist"]` (only those ship)
+* **Web Portal Entry**: `display.json` → `APK:Softapps/MANAGEMENT_AND_UTILITIES/PROTOTYPE.PythonAudioConsoleElements/index.html`; `"publish": ["index.html", "dist", "vendor"]` (only those ship)
 
 ---
 
@@ -38,6 +38,8 @@ A standalone Git repository mounted at `PODS/POD.THIN/Softapps/MANAGEMENT_AND_UT
 ## 📚 Wiki
 
 The depth is in [Documentation/README.md](Documentation/README.md): [principles](Documentation/%F0%9F%8F%9BPhilosophy/PRINCIPLES.md), [architecture](Documentation/%F0%9F%A7%A9Manual%20and%20Artifacts/ARCHITECTURE.md), [delivery](Documentation/%F0%9F%8C%8DPublishing/DELIVERY.md).
+
+**Docs:** [Manual](Documentation/%F0%9F%A7%A9Manual%20and%20Artifacts/MANUAL.md) · [Contracts](Documentation/%F0%9F%A4%9DStandards%20and%20Protocols/CONTRACTS.md) · [Character](Documentation/%F0%9F%8F%9BPhilosophy/CHARACTER.md) · [Development ideas](Documentation/%F0%9F%92%A1Notes%20and%20Ideas/DEVELOPMENT-IDEAS.md)
 
 <!-- wiki:smoke -->
 **Smoke test** — ✅ PASS 2/2 since 2026-11-12 00:40 EST — [results](Documentation/%F0%9F%A7%A9Manual%20and%20Artifacts/SMOKE.md)
